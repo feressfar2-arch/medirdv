@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MediRDV – Rendez-vous à l’hôpital</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo"><i></i>MediRDV · Hôpital Central</div>
+  <nav role="tablist" aria-label="Espaces">
+    <button role="tab" id="t-patient" aria-selected="true">Espace patient</button>
+    <button role="tab" id="t-staff" aria-selected="false">Espace hôpital</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- ================= PATIENT ================= -->
+<section id="v-patient">
+  <h1>Prenez rendez-vous en ligne</h1>
+  <p class="lead">Choisissez un service, un médecin et un créneau libre. Vous recevez un code pour retrouver ou annuler votre rendez-vous.</p>
+  <div class="grid">
+    <div class="card" id="bookCard">
+      <h2>Nouveau rendez-vous</h2>
+      <div class="row">
+        <div><label for="service">Service</label><select id="service"></select></div>
+        <div><label for="medecin">Médecin</label><select id="medecin"></select></div>
+      </div>
+      <label for="date">Date</label>
+      <input type="date" id="date">
+      <label id="slotLabel">Créneau</label>
+      <div class="slots" id="slots" role="group" aria-labelledby="slotLabel"></div>
+      <p class="hint" id="slotHint">Choisissez une date pour voir les créneaux libres.</p>
+      <div class="row">
+        <div><label for="nom">Nom complet</label><input id="nom" autocomplete="name"></div>
+        <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel"></div>
+      </div>
+      <label for="email">E-mail (facultatif)</label>
+      <input id="email" type="email" autocomplete="email">
+      <label for="motif">Motif de la consultation</label>
+      <textarea id="motif"></textarea>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" id="book">Réserver ce rendez-vous</button>
+    </div>
+
+    <div>
+      <div class="card" id="ticketCard" hidden>
+        <h2>Rendez-vous enregistré</h2>
+        <div class="ticket">
+          <div>Votre code</div><div class="code" id="tCode"></div>
+          <p id="tInfo" style="margin:8px 0 0"></p>
+        </div>
+        <p class="hint">Gardez ce code. Le rendez-vous est « en attente » jusqu’à sa confirmation par l’hôpital.</p>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h2>Retrouver mon rendez-vous</h2>
+        <label for="lookup">Code de rendez-vous</label>
+        <input id="lookup" placeholder="RDV-1234" autocapitalize="characters">
+        <button class="btn alt" style="margin-top:12px" id="lookBtn">Rechercher</button>
+        <div id="lookRes" style="margin-top:14px" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOPITAL ================= -->
+<section id="v-staff" hidden>
+  <div id="login">
+    <h1>Espace hôpital</h1>
+    <p class="lead">Réservé au personnel d’accueil. Connectez-vous pour gérer les rendez-vous.</p>
+    <div class="card" style="max-width:380px">
+      <label for="pwd" style="margin-top:0">Mot de passe</label>
+      <input id="pwd" type="password" autocomplete="current-password">
+      <p class="hint">Démo : <b>hopital2026</b></p>
+      <p class="err" id="lerr" role="alert"></p>
+      <button class="btn" id="loginBtn" style="margin-top:6px">Se connecter</button>
+    </div>
+  </div>
+  <div id="dash" hidden>
+    <div class="bar" style="margin-bottom:14px"><h1 style="margin:0">Gestion des rendez-vous</h1><button class="btn alt sm" id="logout">Se déconnecter</button></div>
+    <div class="stats" id="stats"></div>
+    <div class="filters">
+      <div><label for="fDate">Date</label><input type="date" id="fDate"></div>
+      <div><label for="fServ">Service</label><select id="fServ"></select></div>
+      <div><label for="fStat">Statut</label>
+        <select id="fStat"><option value="">Tous</option><option value="attente">En attente</option><option value="confirme">Confirmé</option><option value="annule">Annulé</option></select></div>
+      <div style="flex:0;align-self:end"><button class="btn alt" id="reset" style="padding:10px 14px">Réinitialiser</button></div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Code</th><th>Patient</th><th>Service / Médecin</th><th>Date</th><th>Statut</th><th>Actions</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table><div class="empty" id="none" hidden>Aucun rendez-vous pour ces filtres.</div></div>
+  </div>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
